@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A Chattahoochee Hills trip planner design concept, with plans written live by the Simplified Travel plan generator.">
+<title>Your Chatt Hills escape | Design concept</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/plan.css">
+</head>
+<body>
+<a class="skip" href="#planner">Skip to trip planner</a>
+<div class="demo-bar"><span>DESIGN CONCEPT · Live plan generator</span><button type="button" id="about">About this demo</button></div>
+<div class="wrap">
+<header class="top"><img class="logo" src="assets/logo.png" alt="Chattahoochee Hills"><nav class="nav" aria-label="Main"><a href="#inspiration">Find your inspiration</a><a href="#planner">Plan your visit</a><a class="pill" href="#plan">My trip <span aria-hidden="true">↗</span></a></nav></header>
+<main>
+<section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><div class="eyebrow">Chattahoochee Hills, Georgia</div><h1 id="hero-title">A little closer<br>to nature.<br>A little more you.</h1><p>Woodland wanders. Farm-fresh flavors. Room to slow down. Find your own way to experience Chatt Hills.</p><a class="btn btn-light" href="#planner">Plan my escape <span class="arrow" aria-hidden="true">↗</span></a></div><div class="hero-image" role="img" aria-label="An outdoor sound-bath experience featured on the Chatt Hills website"><div class="hero-mark" aria-hidden="true">Your gateway<br>to calm</div><div class="hero-caption">Find a different rhythm in Chattahoochee Hills.</div></div></section>
+<div class="intro-line"><span><i class="dot"></i> Inspired by local places and experiences</span><span><i class="dot"></i> Your pace. Your kind of getaway.</span><span><i class="dot"></i> Start with a little inspiration</span></div>
+<section class="section" id="inspiration" aria-labelledby="inspire-title"><div class="section-head"><div><div class="eyebrow" style="color:var(--olive);margin-bottom:12px">A starting point, made personal</div><h2 id="inspire-title">What brings you to the Hills?</h2></div><p>Get a little inspiration, then tell us about your trip. We’ll build a plan you can explore and adjust.</p></div>
+<div class="themes">
+<a class="theme" href="#planner"><img src="assets/goats-farm.webp" alt="Visitors meeting goats at a local farm"><div class="theme-body"><span class="theme-tag">Fresh air &amp; discovery</span><h3>The great outdoors</h3><p>Wooded trails, local farms and countryside discoveries.</p><div class="theme-foot"><span>Plan this escape</span><span aria-hidden="true">↗</span></div></div></a>
+<a class="theme" href="#planner"><img src="assets/sound-bowls.webp" alt="Sound bowls in an outdoor wellness setting"><div class="theme-body"><span class="theme-tag">Rest &amp; reconnection</span><h3>A slower kind of day</h3><p>Mindful moments, nourishing food and time to unwind.</p><div class="theme-foot"><span>Plan this escape</span><span aria-hidden="true">↗</span></div></div></a>
+<a class="theme" href="#planner"><img src="assets/guest-room.webp" alt="A guest room featured in the Chatt Hills weekend guide"><div class="theme-body"><span class="theme-tag">Stay a little longer</span><h3>A countryside weekend</h3><p>Village strolls, a beautiful stay and farm-to-table dining.</p><div class="theme-foot"><span>Plan this escape</span><span aria-hidden="true">↗</span></div></div></a>
+</div></section>
+<section class="section planner-wrap" id="planner" aria-labelledby="planner-title"><div class="section-head"><div><div class="eyebrow" style="color:var(--olive);margin-bottom:12px">A getaway that feels like you</div><h2 id="planner-title">Make room for your kind of day.</h2></div></div>
+<div id="plan"></div>
+<noscript><p>The trip planner needs JavaScript.</p></noscript>
+</section>
+</main><footer class="footer"><div><strong>Chattahoochee Hills</strong><br>A possible visitor experience, prepared by Simplified.Travel · design concept v1.0 · 30 October 2026</div><a href="https://tourchatthills.com/plan-your-visit/get-inspired/" target="_blank" rel="noopener">Explore the destination’s guides ↗</a><button class="small-link" id="credits" type="button">Concept &amp; image credits</button></footer></div>
+<dialog id="modal"><div class="close-row"><button type="button" id="close-modal">Close ×</button></div><h2 id="modal-title"></h2><div id="modal-content"></div></dialog>
+
+<!-- The Simplified Travel SDK: one classic script, no framework. -->
+<script src="vendor/plan-widget.js"></script>
+<script src="config.js"></script>
+<script>
+    // config.local.js (git-ignored) overrides config.js on your own machine; it is loaded only on localhost, 127.0.0.1 or file://
+    if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) document.write('<script src="config.local.js"><\/script>');
+</script>
+<script src="js/maps.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
