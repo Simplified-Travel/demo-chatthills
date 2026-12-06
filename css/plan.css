@@ -1,0 +1,752 @@
+/*
+ * Chatt Hills trip planner: skin for the Simplified Travel widget.
+ *
+ * Shared by the standalone demo page and the WordPress page, so everything is scoped to `.st-root` (the widget's root, which is
+ * also a size container) and uses `ct-` class names that no site CSS knows about. The markup it styles is in templates.js.
+ * Design direction: DMO_Chatt_Hills_Trip_Planner_UI_UX_Demo_v1.0 (30 Oct 2026).
+ *
+ * To change the look on a site, set the --ct-* tokens on `.st-root` (or on the planner's own wrapper) after this file.
+ * On WordPress the site's heading font can be used with `.st-root { --ct-serif: inherit; }`.
+ */
+.st-root {
+    --ct-teal: #036067;
+    --ct-deep: #02484d;
+    --ct-cream: #faf1e3;
+    --ct-olive: #60762e;
+    --ct-orange: #ed5b29;
+    --ct-ink: #252729;
+    --ct-muted: #586461;
+    --ct-line: #dddccf;
+    --ct-white: #fffdf9;
+    --ct-serif: Georgia, 'Times New Roman', serif;
+    --ct-sans: Arial, Helvetica, sans-serif;
+
+    /* the widget's own tokens, so anything we do not restyle matches */
+    --st-bg: transparent;
+    --st-text: var(--ct-ink);
+    --st-muted: var(--ct-muted);
+    --st-primary: var(--ct-teal);
+    --st-header-bg: var(--ct-teal);
+    --st-header-title: var(--ct-cream);
+    --st-border: var(--ct-line);
+    --st-font-family: var(--ct-sans);
+    --st-font-size: 16px;
+    --st-line-height: 1.55;
+
+    color: var(--ct-ink);
+    font-family: var(--ct-sans);
+}
+.st-root *,
+.st-root *::before,
+.st-root *::after {
+    box-sizing: border-box;
+}
+.st-root [hidden] {
+    display: none !important;
+}
+.st-root :focus-visible {
+    outline: 3px solid #cb501f;
+    outline-offset: 4px;
+}
+.st-root .ct-visually {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ---------- Type ---------- */
+.st-root .ct-grid h2,
+.st-root .ct-grid h3,
+.st-root .ct-grid h4 {
+    font-family: var(--ct-serif);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0;
+    color: inherit;
+    text-transform: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+.st-root .ct-grid p {
+    margin: 0 0 20px;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1.55;
+}
+.st-root .ct-eyebrow {
+    display: block;
+    margin: 0;
+    font: 700 11px/1.4 var(--ct-sans);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ct-olive);
+}
+.st-root .ct-grid p.ct-muted,
+.st-root .ct-muted {
+    font-size: 12px;
+    color: var(--ct-muted);
+}
+
+/* ---------- Layout: the panel on the left, the possibilities on the right ---------- */
+.st-root .ct-grid {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+    padding-bottom: 28px;
+}
+.st-root .ct-spacer {
+    min-height: 1px;
+}
+.st-root .ct-main {
+    min-width: 0;
+}
+
+/* ---------- The panel ---------- */
+.st-root .ct-panel {
+    background: var(--ct-white);
+    border: 1px solid var(--ct-line);
+    border-radius: 14px;
+    padding: 28px;
+    margin: 0;
+}
+.st-root .ct-panel h3 {
+    font-size: 30px;
+    margin: 12px 0 12px;
+}
+.st-root .ct-field {
+    display: block;
+    min-width: 0;
+    margin-top: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ct-ink);
+}
+.st-root .ct-field input:not([type='checkbox']),
+.st-root .ct-field select,
+.st-root .ct-field textarea,
+.st-root .ct-sel select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 7px 0 0;
+    min-height: 46px;
+    padding: 12px;
+    border: 1px solid #b8c4ba;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--ct-ink);
+    font: 400 16px/1.3 var(--ct-sans);
+    box-shadow: none;
+}
+.st-root .ct-field textarea {
+    min-height: 75px;
+    font-size: 14px;
+    resize: vertical;
+}
+.st-root .ct-field [aria-invalid='true'] {
+    border-color: #a4361c;
+}
+.st-root .ct-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+}
+.st-root fieldset.ct-set {
+    margin: 20px 0 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+.st-root .ct-set legend {
+    padding: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ct-ink);
+}
+.st-root .ct-set .ct-two .ct-field {
+    margin-top: 10px;
+}
+.st-root .ct-choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+    margin-top: 10px;
+}
+.st-root .ct-choice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 34px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ct-ink);
+    cursor: pointer;
+}
+.st-root .ct-choice input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--ct-teal);
+    flex: none;
+}
+.st-root .ct-error {
+    margin: 8px 0 0;
+    min-height: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #a4361c;
+}
+.st-root .ct-error:empty {
+    display: none;
+}
+.st-root .ct-panel .ct-note {
+    margin: 12px 0 0;
+    font-size: 11px;
+    color: var(--ct-muted);
+}
+
+/* ---------- Buttons and links ---------- */
+.st-root .ct-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    width: auto;
+    min-height: 48px;
+    margin: 0;
+    padding: 14px 22px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--ct-teal);
+    color: #fff;
+    font: 700 14px/1.2 var(--ct-sans);
+    text-decoration: none;
+    box-shadow: none;
+    cursor: pointer;
+}
+.st-root .ct-btn:hover {
+    background: var(--ct-deep);
+    color: #fff;
+}
+.st-root .ct-btn:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+.st-root .ct-panel .ct-btn {
+    width: 100%;
+    margin-top: 22px;
+}
+.st-root .ct-btn-outline {
+    background: transparent;
+    color: var(--ct-teal);
+    border: 1px solid #aebdb3;
+}
+.st-root .ct-btn-outline:hover {
+    background: #e8edde;
+    color: var(--ct-teal);
+}
+.st-root .ct-link {
+    display: inline;
+    min-height: 44px;
+    margin: 0;
+    padding: 12px 2px;
+    border: 0;
+    background: none;
+    color: var(--ct-teal);
+    font: 400 12px/1.3 var(--ct-sans);
+    text-decoration: underline;
+    box-shadow: none;
+    cursor: pointer;
+}
+.st-root .ct-link:hover {
+    color: var(--ct-olive);
+}
+.st-root .ct-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Parts the planner does not do yet are drawn, but marked */
+.st-root [aria-disabled='true'] {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+.st-root .ct-btn[aria-disabled='true']:hover {
+    background: var(--ct-teal);
+}
+.st-root .ct-btn-outline[aria-disabled='true']:hover {
+    background: transparent;
+}
+
+/* ---------- The right-hand side: empty, progress, result ---------- */
+.st-root .ct-empty {
+    min-height: 455px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 50px;
+    border: 1px dashed #aeb6a2;
+    border-radius: 14px;
+    background: linear-gradient(130deg, #eaf0e2, #f4ecd9);
+}
+.st-root .ct-empty-inner {
+    max-width: 370px;
+}
+.st-root .ct-empty-icon {
+    margin: 10px 0 24px;
+    font: 66px/1 var(--ct-serif);
+    color: var(--ct-olive);
+}
+.st-root .ct-empty h3 {
+    font-size: 35px;
+    margin: 16px 0 12px;
+}
+.st-root .ct-empty p {
+    font-size: 14px;
+    color: var(--ct-muted);
+    margin: 0;
+}
+
+.st-root .ct-progress {
+    padding: 20px 24px;
+    background: #e5ece0;
+    border-radius: 10px;
+    margin: 0 0 20px;
+}
+.st-root .ct-progress strong {
+    display: block;
+    font: 700 14px/1.4 var(--ct-sans);
+}
+.st-root .ct-progress p {
+    margin: 5px 0 8px;
+    font-size: 12px;
+    color: var(--ct-muted);
+}
+.st-root .ct-progress ul {
+    list-style: none;
+    margin: 8px 0 12px;
+    padding: 0;
+    font-size: 13px;
+    color: var(--ct-muted);
+}
+.st-root .ct-progress li {
+    margin: 0 0 4px;
+    padding: 0;
+}
+.st-root .ct-progress li:not(:first-child) {
+    opacity: 0.75;
+}
+.st-root .ct-track {
+    height: 5px;
+    background: #c5d0be;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.st-root .ct-bar {
+    height: 100%;
+    background: var(--ct-teal);
+    transition: width 0.3s;
+}
+.st-root .ct-bar.ct-moving {
+    width: 35%;
+    animation: ct-slide 1.6s ease-in-out infinite alternate;
+}
+@keyframes ct-slide {
+    from {
+        margin-left: 0;
+    }
+    to {
+        margin-left: 65%;
+    }
+}
+.st-root .ct-progress .ct-link {
+    min-height: 34px;
+    padding: 6px 0 0;
+}
+
+.st-root .ct-head {
+    padding: 28px 30px;
+    border-radius: 14px 14px 0 0;
+    background: var(--ct-teal);
+    color: var(--ct-cream);
+}
+.st-root .ct-head .ct-eyebrow {
+    color: #e5e8bf;
+}
+.st-root .ct-grid .ct-head h2 {
+    font-size: 34px;
+    margin: 8px 0 16px;
+    color: var(--ct-cream);
+}
+.st-root .ct-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.st-root .ct-chip {
+    margin: 0;
+    padding: 5px 10px;
+    border: 1px solid #8fb1a3;
+    border-radius: 30px;
+    font-size: 11px;
+    color: var(--ct-cream);
+}
+.st-root .ct-panel .ct-chips {
+    margin-top: 18px;
+}
+.st-root .ct-panel .ct-chip {
+    color: var(--ct-teal);
+    border-color: #a9c4bd;
+}
+.st-root .ct-body {
+    padding: 26px 30px;
+    border: 1px solid var(--ct-line);
+    border-top: 0;
+    border-radius: 0 0 14px 14px;
+    background: var(--ct-white);
+}
+
+.st-root .ct-day {
+    margin: 0 0 24px;
+}
+.st-root .ct-day-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin: 10px 0 16px;
+}
+.st-root .ct-grid .ct-day-head h3 {
+    font-size: 24px;
+    margin: 0;
+}
+.st-root .ct-day-head span {
+    font-size: 11px;
+    color: var(--ct-muted);
+}
+.st-root .ct-map {
+    margin: 0 0 8px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.st-root .ct-map img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.st-root .ct-stop {
+    display: grid;
+    grid-template-columns: 62px minmax(0, 1fr);
+    gap: 15px;
+    padding: 20px 0;
+    border-top: 1px solid #e5e5db;
+}
+.st-root .ct-slot {
+    padding-top: 7px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--ct-olive);
+}
+.st-root .ct-stop-body {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+}
+.st-root .ct-stop-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.st-root .ct-grid .ct-stop h4 {
+    font-size: 22px;
+    line-height: 1.2;
+    margin: 0 0 7px;
+}
+.st-root .ct-grid .ct-stop p {
+    margin: 0 0 7px;
+    font-size: 13px;
+    color: var(--ct-muted);
+}
+.st-root .ct-meta {
+    margin: 0 0 4px;
+    font-size: 11px;
+    color: var(--ct-teal);
+}
+.st-root .ct-stop-photo {
+    flex: none;
+    width: 150px;
+}
+.st-root .ct-stop-photo img,
+.st-root .ct-stop-photo .st-photo-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+.st-root .ct-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-top: 8px;
+}
+.st-root .ct-actions button,
+.st-root .ct-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ct-teal);
+    font: 400 12px/1.3 var(--ct-sans);
+    text-decoration: underline;
+    cursor: pointer;
+    box-shadow: none;
+}
+.st-root .ct-actions button:hover,
+.st-root .ct-actions a:hover {
+    color: var(--ct-olive);
+    background: none;
+}
+.st-root .ct-regen {
+    margin-top: 10px;
+    padding: 14px;
+    border-radius: 8px;
+    background: #f2f2e9;
+}
+.st-root .ct-regen label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+}
+.st-root .ct-regen textarea {
+    display: block;
+    width: 100%;
+    margin: 6px 0 10px;
+    padding: 10px;
+    border: 1px solid #b8c4ba;
+    border-radius: 6px;
+    background: #fff;
+    font: 14px/1.4 var(--ct-sans);
+}
+.st-root .ct-regen .ct-btn {
+    min-height: 40px;
+    padding: 8px 18px;
+    margin-right: 10px;
+}
+
+.st-root .ct-list {
+    margin: 0 0 24px;
+    padding: 18px 20px;
+    border: 1px solid var(--ct-line);
+    border-radius: 10px;
+}
+.st-root .ct-grid .ct-list h3 {
+    font-size: 22px;
+    margin: 0 0 10px;
+}
+.st-root .ct-list ul {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 13px;
+    color: var(--ct-muted);
+}
+
+.st-root .ct-grid p.ct-travel-note {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: #f2f2e9;
+    font-size: 11px;
+    color: var(--ct-muted);
+}
+.st-root .ct-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+.st-root .ct-tools .ct-btn {
+    gap: 8px;
+    font-size: 12px;
+}
+.st-root .ct-grid p.ct-status {
+    min-height: 20px;
+    margin: 12px 0;
+    font-size: 12px;
+    color: var(--ct-teal);
+}
+.st-root .ct-grid .ct-disclaimer {
+    margin: 15px 0 0;
+    font-size: 11px;
+    color: var(--ct-muted);
+}
+
+/* The Share note the widget draws ("Link copied") */
+.st-root .ct-tools .ct-copied {
+    font-size: 12px;
+    color: var(--ct-teal);
+}
+.st-root .ct-tools input.ct-linkbox {
+    flex: 1 1 220px;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid #b8c4ba;
+    border-radius: 6px;
+    font: 13px/1.3 var(--ct-sans);
+}
+
+/* Messages the widget prints straight into its root */
+.st-root > .st-error,
+.st-root > .st-notice {
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #f2e2dc;
+    color: #7a2a14;
+    font-size: 14px;
+}
+.st-root > .st-notice {
+    background: #e5ece0;
+    color: var(--ct-ink);
+}
+
+/* "Start again" under the plan, only needed when there is no plan above it (a stopped or failed run) */
+.st-root .ct-restart {
+    padding: 0 0 24px;
+}
+.st-root:has([data-st='plan'] [data-st='restart']) .ct-restart {
+    display: none;
+}
+
+/* ---------- Narrow: by the planner's own width ---------- */
+@container (max-width: 860px) {
+    .st-root .ct-grid {
+        grid-template-columns: 290px minmax(0, 1fr);
+        gap: 20px;
+    }
+    .st-root .ct-panel {
+        padding: 22px;
+    }
+    .st-root .ct-body {
+        padding: 22px;
+    }
+}
+@container (max-width: 700px) {
+    .st-root .ct-grid {
+        grid-template-columns: 1fr;
+    }
+    .st-root .ct-spacer {
+        display: none;
+    }
+    .st-root .ct-panel {
+        padding: 24px;
+    }
+    .st-root .ct-empty {
+        min-height: 260px;
+        padding: 25px;
+    }
+    .st-root .ct-empty-icon {
+        font-size: 48px;
+        margin: 5px 0 15px;
+    }
+    .st-root .ct-empty h3 {
+        font-size: 28px;
+    }
+    .st-root .ct-head {
+        padding: 23px;
+    }
+    .st-root .ct-grid .ct-head h2 {
+        font-size: 29px;
+    }
+    .st-root .ct-body {
+        padding: 20px;
+    }
+    .st-root .ct-stop {
+        grid-template-columns: 51px minmax(0, 1fr);
+        gap: 10px;
+    }
+    .st-root .ct-stop-body {
+        flex-direction: column;
+    }
+    .st-root .ct-stop-photo {
+        width: 100%;
+        max-width: 320px;
+    }
+    .st-root .ct-grid .ct-stop h4 {
+        font-size: 21px;
+    }
+    .st-root .ct-day-head {
+        display: block;
+    }
+    .st-root .ct-day-head span {
+        display: block;
+        margin-top: 5px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .st-root .ct-bar,
+    .st-root .ct-bar.ct-moving {
+        transition: none;
+        animation: none;
+    }
+}
+
+/* The wrapper the widget needs around Share and Print takes no space of its own */
+.st-root [data-st='actions'] {
+    display: contents;
+}
+.st-root .ct-map:empty,
+.st-root .ct-stop-photo:empty {
+    display: none;
+}
+
+/* The small lead line a host page may put above the planner (outside the widget), as in the design's section header */
+.ct-eyebrow-lead {
+    margin: 0 0 12px;
+    font: 700 11px/1.4 Arial, Helvetica, sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #60762e;
+}
+
+/* Date fields are wider than their text in some browsers; keep the value and the calendar button inside a narrow panel */
+.st-root .ct-field input[type='date'] {
+    padding: 12px 8px;
+    font-size: 14px;
+}
+
+/* The interactive day map (js/maps.js draws into .ct-gmap-canvas) */
+.st-root .ct-gmap {
+    height: 320px;
+    background: #e6efe6;
+}
+.st-root .ct-gmap-canvas {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    color: var(--ct-muted);
+}
+@container (max-width: 700px) {
+    .st-root .ct-gmap {
+        height: 240px;
+    }
+}
