@@ -489,13 +489,20 @@
 }
 .st-root .ct-stop-photo {
     flex: none;
-    width: 150px;
+    width: 180px;
 }
-.st-root .ct-stop-photo img,
-.st-root .ct-stop-photo .st-photo-image {
+/* The widget's own rule floats the photo at 120px and caps it at 40% of its parent; fill the slot instead. The fixed 4:3 ratio
+   (also on the blank slot shown while a photo loads) keeps the page from jumping when the picture arrives. */
+.st-root .ct-stop-photo .st-activity-photo,
+.st-root .ct-stop-photo img {
+    float: none;
     display: block;
     width: 100%;
+    max-width: 100%;
     height: auto;
+    aspect-ratio: 4 / 3;
+    margin: 0;
+    object-fit: cover;
     border-radius: 8px;
 }
 .st-root .ct-actions {
