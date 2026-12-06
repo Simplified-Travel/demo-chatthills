@@ -8,6 +8,6 @@ window.CHATTHILLS_CONFIG = {
     realtimeUrl: 'wss://realtime.simplified.travel:6001/app/eaPPxag89nwvCJ6oa4yepwxF?protocol=7&client=st-sdk',
     // Optional. A Google Maps JavaScript API browser key (restricted to this page's address in Google Cloud) and a Map ID turn each
     // day's map interactive. Without a key the widget's static map image is shown.
-    googleMapsKey: '',
-    googleMapId: '',
+    googleMapsKey: 'AIzaSyBuBEVcQZK8VeZQqA1RD9TjegzB2RpO7gw',
+    googleMapId: '3e0a2dbababfaec8e49287ff',
 };
