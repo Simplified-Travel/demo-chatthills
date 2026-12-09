@@ -2,7 +2,7 @@
 
 Working demo of the Simplified Travel plan generator inside a page built from the client's design direction for
 [Chattahoochee Hills](https://tourchatthills.com/) (`DMO_Chatt_Hills_Trip_Planner_UI_UX_Demo_v1.0`, 30 Oct 2026). Built on the
-Simplified Travel [st-frontend-sdk](https://github.com/Simplified-Travel/st-frontend-sdk) (`plan-widget.js`, build of SDK `main` at PR #33).
+Simplified Travel [st-frontend-sdk](https://github.com/Simplified-Travel/st-frontend-sdk) (`plan-widget.js`, v0.4.0 build).
 It follows the same pattern as [demo-visitthunderbay](https://github.com/Simplified-Travel/demo-visitthunderbay) and
 [demo-driftscape](https://github.com/Simplified-Travel/demo-driftscape).
 
@@ -64,6 +64,6 @@ planner; they do not shape the plan.
 
 - The questions are the ones the [Visit Thunder Bay demo](https://github.com/Simplified-Travel/demo-visitthunderbay) asks. The design's own
   (Your inspiration, How long?, Your pace) are not used.
-- The widget is an unreleased build of SDK `main` (PR #33), the same one the Visit Thunder Bay demo uses. The released v0.2.0 is older than
-  the skinning guide (no `ctx.part` and more), so a skin like this one needs the newer build.
+- The widget is the SDK's v0.4.0 release, the same one the Visit Thunder Bay demo uses. A skin like this one needs v0.3.0 or newer
+  (`ctx.part` and more, which v0.2.0 lacks).
 - Share and Print only appear if the planner turns them on.
