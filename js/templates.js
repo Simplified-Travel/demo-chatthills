@@ -282,6 +282,14 @@
 
             day: function (day, ctx) {
                 var count = day.activities.length;
+                var stops = day.activities.map(function (activity, i) {
+                    return ctx.render('activity', Object.assign({}, activity, { dayNumber: day.number, position: i + 1 }));
+                });
+                // A stop being made again: its progress and thoughts stand where it was (the widget draws them; the focus goes to this block)
+                var pending = ctx.regeneration.pending;
+                if (pending && pending.date === day.date) {
+                    stops.splice(pending.index, 0, html`<div class="ct-pending" data-st="pending" data-st-key="pending-${day.date}" tabindex="-1">${SimplifiedTravel.raw(pending.progress)}</div>`);
+                }
                 return html`
                     <section class="ct-day" data-st="day" data-st-key="day-${day.date}" data-st-date="${day.date}">
                         <div class="ct-day-head">
@@ -289,9 +297,7 @@
                             <span>${ctx.formatDate(day.date)} · ${plural(count, 'stop', 'stops')}</span>
                         </div>
                         <div class="ct-map">${dayMap(day, ctx)}</div>
-                        ${day.activities.map(function (activity, i) {
-                            return ctx.render('activity', Object.assign({}, activity, { dayNumber: day.number, position: i + 1 }));
-                        })}
+                        ${stops}
                     </section>
                 `;
             },

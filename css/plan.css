@@ -107,6 +107,32 @@
     min-width: 0;
 }
 
+/* ---------- A stop being made again: the progress, drawn where the stop was ---------- */
+.st-root .ct-pending {
+    margin: 12px 0;
+}
+.st-root .ct-pending:focus {
+    outline: none;
+}
+.st-root .ct-pending:focus-visible {
+    outline: 3px solid var(--ct-orange);
+    outline-offset: 2px;
+}
+/* The progress template draws the whole two-column grid with the panel; here only the progress itself is wanted */
+.st-root .ct-pending .ct-grid {
+    display: block;
+    padding-bottom: 0;
+}
+.st-root .ct-pending .ct-grid > :not(.ct-main) {
+    display: none;
+}
+.st-root .ct-pending .ct-progress {
+    margin: 0;
+}
+.st-root .ct-pending .ct-progress strong + p {
+    display: none;
+}
+
 /* ---------- The panel ---------- */
 .st-root .ct-panel {
     background: var(--ct-white);

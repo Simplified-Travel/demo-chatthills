@@ -64,6 +64,6 @@ planner; they do not shape the plan.
 
 - The questions are the ones the [Visit Thunder Bay demo](https://github.com/Simplified-Travel/demo-visitthunderbay) asks. The design's own
   (Your inspiration, How long?, Your pace) are not used.
-- The widget is the SDK's v0.4.0 release, the same one the Visit Thunder Bay demo uses. A skin like this one needs v0.3.0 or newer
+- The widget is the SDK's v0.5.0 release, the same one the Visit Thunder Bay demo uses. A skin like this one needs v0.3.0 or newer
   (`ctx.part` and more, which v0.2.0 lacks).
 - Share and Print only appear if the planner turns them on.
