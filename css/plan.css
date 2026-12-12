@@ -30,7 +30,7 @@
     --st-header-title: var(--ct-cream);
     --st-border: var(--ct-line);
     --st-font-family: var(--ct-sans);
-    --st-font-size: 16px;
+    --st-font-size: inherit;
     --st-line-height: 1.55;
 
     color: var(--ct-ink);
