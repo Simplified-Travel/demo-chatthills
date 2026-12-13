@@ -108,8 +108,11 @@
 }
 
 /* ---------- A stop being made again: the progress, drawn where the stop was ---------- */
-.st-root .ct-pending {
-    margin: 12px 0;
+.st-root .ct-pending > div:last-child {
+    padding: 16px 20px;
+    border: 1px dashed var(--ct-olive);
+    border-radius: 10px;
+    background: var(--ct-white);
 }
 .st-root .ct-pending:focus {
     outline: none;

@@ -288,7 +288,7 @@
                 // A stop being made again: its progress and thoughts stand where it was (the widget draws them; the focus goes to this block)
                 var pending = ctx.regeneration.pending;
                 if (pending && pending.date === day.date) {
-                    stops.splice(pending.index, 0, html`<div class="ct-pending" data-st="pending" data-st-key="pending-${day.date}" tabindex="-1">${SimplifiedTravel.raw(pending.progress)}</div>`);
+                    stops.splice(pending.index, 0, html`<div class="ct-stop ct-pending" data-st="pending" data-st-key="pending-${day.date}" tabindex="-1"><div class="ct-slot">Stop ${pad(pending.index + 1)}</div><div>${SimplifiedTravel.raw(pending.progress)}</div></div>`);
                 }
                 return html`
                     <section class="ct-day" data-st="day" data-st-key="day-${day.date}" data-st-date="${day.date}">
