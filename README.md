@@ -56,8 +56,8 @@ plugin on the Chattahoochee Hills site), which loads them from the site's theme.
    When the run is done the left panel shows the answers with **Plan a different trip** (the widget's Start again).
 4. Visible text says "plan"; the SDK's `transformText` rewrites the generator's "itinerary".
 
-The design has controls the platform cannot do yet. They are drawn as designed, marked disabled and answer "Not available in this demo
-yet": **View details, Remove, Save on this device, Download, Trip notes, Restore stops**. The three inspiration cards only scroll to the
+The design has controls the platform cannot do yet (**View details, Remove, Save on this device, Download, Trip notes, Restore stops**).
+They are left out of the skin; add them back to `js/templates.js` when the platform supports them. The three inspiration cards only scroll to the
 planner; they do not shape the plan.
 
 ## Notes

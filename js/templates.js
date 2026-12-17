@@ -11,8 +11,8 @@
  * Questions are the ones the Visit Thunder Bay demo asks (dates, travellers, budget, ways to get around). The destination is
  * locked in the planner.
  *
- * The design has controls the platform cannot do yet (View details, Remove, Save on this device, Download, trip notes,
- * Restore stops). They are drawn, marked aria-disabled and answer with a short note. See SOON below.
+ * The design also has controls the platform cannot do yet (View details, Remove, Save on this device, Download, trip notes,
+ * Restore stops). They are left out; add them back when the platform supports them.
  */
 (function () {
     'use strict';
@@ -22,7 +22,6 @@
     var BUDGETS = ['1', '2', '3', '4', '5'];
     // The platform's spelling of the modes (see the skinning guide)
     var TRANSPORT = ['Car', 'Walking', 'Bicycle', 'Public Transit', 'Taxi', 'Uber'];
-    var SOON = 'Not available in this demo yet.';
     var remembered = null; // the answers from the last form sent (see the submit listener at the end)
 
     function today() {
@@ -38,11 +37,6 @@
     }
     function pad(n) {
         return String(n).padStart(2, '0');
-    }
-
-    // A control the platform cannot do yet: drawn as designed, but marked, and it answers with a note (see the click handler below)
-    function soon(label, extra) {
-        return html`<button type="button" class="${extra || ''}" aria-disabled="true" data-ct-soon title="${SOON}">${label}</button>`;
     }
 
     /* ---------- The day's map ---------- */
@@ -262,17 +256,9 @@
                                 ${view.days.map(function (day) { return ctx.render('day', day); })}
                                 ${view.lists.map(function (list) { return ctx.render('list', list); })}
                                 <p class="ct-travel-note">Leave time to travel between areas. Opening hours, routes and availability are not checked. Confirm details with each place before you go.</p>
-                                <label class="ct-field" for="ct-notes">Trip notes
-                                    <textarea id="ct-notes" disabled aria-disabled="true" maxlength="500" placeholder="Try a note, such as: Leave time for a long lunch."></textarea>
-                                </label>
-                                <p class="ct-muted" style="margin:7px 0 0">Trip notes are not available in this demo yet.</p>
                                 <div class="ct-tools">
-                                    ${soon('Save on this device', 'ct-btn')}
-                                    ${soon('Download plan ↓', 'ct-btn ct-btn-outline')}
                                     ${view.actions || (view.status && view.status !== 'processing') ? ctx.render('actions', view.actions || { share: false }) : ''}
-                                    ${soon('Restore stops', 'ct-link')}
                                 </div>
-                                <p class="ct-status" role="status"></p>
                                 <p class="ct-disclaimer">${ctx.t('ai disclaimer')}</p>
                             </div>
                         </div>
@@ -323,9 +309,7 @@
                                     <p>${a.details || ''}</p>
                                     ${meta ? html`<div class="ct-meta">${meta}</div>` : ''}
                                     <div class="ct-actions">
-                                        ${soon('View details')}
                                         ${regen.button}
-                                        ${soon('Remove')}
                                         ${links}
                                     </div>
                                     ${regen.form}
@@ -367,14 +351,4 @@
             infants: data.get('infants'), pets: data.get('pets'), budget: data.get('budget'),
         };
     }, true);
-
-    // The controls marked data-ct-soon answer with a note in the plan's status line
-    document.addEventListener('click', function (e) {
-        var target = e.target && e.target.closest && e.target.closest('[data-ct-soon]');
-        if (!target) return;
-        e.preventDefault();
-        var root = target.closest('.st-root');
-        var status = root && root.querySelector('.ct-status');
-        if (status) status.textContent = SOON;
-    });
 })();
