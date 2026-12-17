@@ -15,7 +15,7 @@
         modal('One possible visitor experience.',
             '<p>This independent design concept explores a Chatt Hills trip planning interface for review by the destination team and Paradise. Colours, layout, wording and workflow can all be adapted.</p>' +
             '<p>The plans on this page are written live by the Simplified Travel plan generator for Chattahoochee Hills. Tell it when you are coming and who is travelling, and it builds a day-by-day plan with maps and photos. You can ask for a different stop with <strong>Try another</strong>.</p>' +
-            '<p>Some controls from the design (View details, Remove, Save on this device, Download, trip notes) are drawn but do not work yet. <strong>No booking, supplier availability, live pricing or route calculation is connected.</strong> Plans are AI-written: confirm hours, access and reservations with each place before you go.</p>' +
+            '<p><strong>No booking, supplier availability, live pricing or route calculation is connected.</strong> Plans are AI-written: confirm hours, access and reservations with each place before you go.</p>' +
             '<p class="muted">English interface. External destination-guide links need an internet connection.</p>');
     };
     $('credits').onclick = function () {
